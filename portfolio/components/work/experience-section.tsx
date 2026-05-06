@@ -1,6 +1,3 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { experience } from '@/content/data/experience';
 
 export function ExperienceSection() {
@@ -27,13 +24,9 @@ export function ExperienceSection() {
           <div className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-violet/40 via-violet/20 to-transparent md:left-[140px]" />
 
           <div className="space-y-12">
-            {experience.map((exp, i) => (
-              <motion.div
+            {experience.map((exp) => (
+              <div
                 key={exp.company}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
                 className="relative grid grid-cols-1 gap-4 pl-8 md:grid-cols-[140px_1fr] md:gap-12 md:pl-0"
               >
                 {/* Timeline node */}
@@ -72,7 +65,7 @@ export function ExperienceSection() {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

@@ -1,7 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { GraduationCap, Award, Users } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 
 const honors = [
   { label: 'Triple Major', detail: 'CS · Data Science · Mathematics' },
@@ -27,13 +24,7 @@ export function EducationSection() {
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {/* Big education card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-2xl border border-void-300 bg-gradient-to-br from-void-100 to-void-50 p-8"
-          >
+          <div className="relative overflow-hidden rounded-2xl border border-void-300 bg-gradient-to-br from-void-100 to-void-50 p-8">
             <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-violet/10 blur-3xl" />
 
             <div className="relative">
@@ -59,24 +50,20 @@ export function EducationSection() {
                 + Minor in Mathematics · Certificate in Business & Economics Data Analytics
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Honors grid */}
           <div className="grid grid-cols-2 gap-3">
-            {honors.map((h, i) => (
-              <motion.div
+            {honors.map((h) => (
+              <div
                 key={h.label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="flex flex-col justify-between rounded-xl border border-void-300 bg-void-50 p-5"
               >
                 <p className="font-mono text-[10px] uppercase tracking-widest text-violet">
                   {h.label}
                 </p>
                 <p className="mt-2 font-sans text-sm text-bone">{h.detail}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

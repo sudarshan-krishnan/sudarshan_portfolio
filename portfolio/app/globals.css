@@ -21,13 +21,6 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Hide native cursor on desktop only */
-@media (pointer: fine) {
-  html, body, * {
-    cursor: none !important;
-  }
-}
-
 /* Selection color */
 ::selection {
   background: var(--violet);

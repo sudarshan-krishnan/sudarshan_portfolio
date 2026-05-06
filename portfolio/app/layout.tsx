@@ -3,7 +3,6 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { Instrument_Serif } from 'next/font/google';
 import './globals.css';
-import { CustomCursor } from '@/components/cursor/custom-cursor';
 import { CommandPalette } from '@/components/cmdk/command-palette';
 import { Nav } from '@/components/ui/nav';
 import { Footer } from '@/components/ui/footer';
@@ -62,7 +61,6 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}
     >
       <body className="grain font-sans">
-        <CustomCursor />
         <CommandPalette />
         <Nav />
         <main>{children}</main>

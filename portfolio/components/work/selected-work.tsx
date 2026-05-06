@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { featuredProjects } from '@/content/data/projects';
 
@@ -20,7 +17,6 @@ export function SelectedWork() {
           </div>
           <Link
             href="/work"
-            data-cursor="link"
             className="hidden font-mono text-xs text-bone-300 transition-colors hover:text-violet-glow md:flex md:items-center md:gap-1"
           >
             View archive <ArrowUpRight className="h-3.5 w-3.5" />
@@ -29,17 +25,9 @@ export function SelectedWork() {
 
         <div className="divide-y divide-void-300 border-y border-void-300">
           {featuredProjects.map((p, i) => (
-            <motion.div
-              key={p.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-            >
+            <div key={p.slug}>
               <Link
                 href={`/work/${p.slug}`}
-                data-cursor="view"
-                data-cursor-label="view →"
                 className="group relative grid grid-cols-12 items-center gap-4 px-2 py-8 transition-colors hover:bg-void-50/50 md:py-10"
               >
                 {/* Number */}
@@ -88,7 +76,7 @@ export function SelectedWork() {
                   <ArrowUpRight className="h-4 w-4 text-bone-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-glow" />
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
